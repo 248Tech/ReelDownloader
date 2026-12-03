@@ -7,10 +7,11 @@
     Output lands in the dist\ folder next to this script.
 
 .EXAMPLE
-    .\build.ps1
+    .\build.ps1          # self-contained (~63 MB, runs anywhere)
+    .\build.ps1 -Lite    # framework-dependent (~270 KB, needs the .NET 8 Desktop Runtime)
     .\build.ps1 -Debug
 #>
-param([switch]$Debug)
+param([switch]$Debug, [switch]$Lite)
 
 $ErrorActionPreference = "Stop"
 $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
