@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ReelDownloader Settings</title>
+  <link rel="stylesheet" href="../shared/theme.css" />
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <main class="page">
+
+    <header class="hdr">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+      </span>
+      <div>
+        <h1>ReelDownloader</h1>
+        <p>Settings save automatically.</p>
+      </div>
+    </header>
+
+    <section class="section" aria-labelledby="sec-dl">
+      <h2 id="sec-dl">Downloads</h2>
+      <div class="card">
+        <label class="row" for="quickDownloadCheck">
+          <span class="row-text">
+            <span class="row-title">Quick download</span>
+            <span class="row-desc">Skip the Save dialog and save straight into a folder.</span>
+          </span>
+          <input type="checkbox" class="switch" id="quickDownloadCheck" />
+        </label>
+        <div class="row sub" id="folderField">
+          <div class="field">
+            <label for="folderInput" class="row-title">Folder inside Downloads</label>
+            <input type="text" id="folderInput" class="input" placeholder="ReelDownloader" spellcheck="false" />
+            <p class="row-desc mono" id="folderPreview"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="sec-ai">
+      <h2 id="sec-ai">AI (optional)</h2>
+      <div class="card">
+        <div class="row">
+          <div class="field">
+            <label for="apiKeyInput" class="row-title">OpenAI API key</label>
+            <span class="row-desc">Needed only for AI captions and AI file names.</span>
+            <div class="input-row">
+              <input type="password" id="apiKeyInput" class="input mono" placeholder="sk-…" autocomplete="off" spellcheck="false" />
+              <button class="btn-ghost" id="revealBtn" type="button" aria-pressed="false">Show</button>
+            </div>
+          </div>
+        </div>
+        <label class="row" for="captionCheck">
+          <span class="row-text">
+            <span class="row-title">AI caption</span>
+            <span class="row-desc">Write a social caption with hashtags after each download.</span>
+          </span>
+          <input type="checkbox" class="switch" id="captionCheck" />
+        </label>
+        <label class="row" for="aiNamingCheck">
+          <span class="row-text">
+            <span class="row-title">AI file name</span>
+            <span class="row-desc">Name files after what’s in the video, e.g. <span class="mono">sunset-beach-timelapse.mp4</span>.</span>
+          </span>
+          <input type="checkbox" class="switch" id="aiNamingCheck" />
+        </label>
+      </div>
+      <p class="note">
+        Your key is stored only on this computer (not synced) and is sent only to
+        <span class="mono">api.openai.com</span>. When an AI option is on, a screenshot of the
+        current tab is sent to OpenAI with each download. Nothing else leaves your browser.
+      </p>
+    </section>
+
+    <section class="section" aria-labelledby="sec-adv">
+      <h2 id="sec-adv">Troubleshooting</h2>
+      <div class="card">
+        <label class="row" for="debugCheck">
+          <span class="row-text">
+            <span class="row-title">Debug logging</span>
+            <span class="row-desc">Record what the extension detects. Off keeps it lightest.</span>
+          </span>
+          <input type="checkbox" class="switch" id="debugCheck" />
+        </label>
+        <div class="row">
+          <span class="row-text">
+            <span class="row-title">Debug log</span>
+            <span class="row-desc">View, copy or clear recorded entries.</span>
+          </span>
+          <button class="btn-ghost" id="openDebugBtn" type="button">Open</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot"><span id="version"></span></footer>
+  </main>
+
+  <div class="toast" id="saved" role="status" aria-live="polite">Saved</div>
+
+  <script src="../shared/common.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

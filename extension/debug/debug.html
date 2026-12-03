@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ReelDownloader — Debug Log</title>
+  <link rel="stylesheet" href="../shared/theme.css" />
+  <style>
+    body { padding: 20px; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+    h1 { font-size: 16px; font-weight: 700; margin-right: 8px; }
+    #count { margin-left: auto; color: var(--text-3); font-size: 12px; }
+    .notice { margin-bottom: 12px; padding: 10px 12px; border-radius: var(--radius-sm);
+      background: var(--warn-soft); color: var(--warn); font-size: 12.5px; display: flex; gap: 10px; align-items: center; }
+    .notice[hidden] { display: none; }
+    #log { padding: 8px 12px; font: 12px/1.55 var(--mono); white-space: pre-wrap; word-break: break-all; }
+    .row { padding: 2px 0; border-bottom: 1px solid var(--border); }
+    .row:last-child { border-bottom: 0; }
+    .empty { color: var(--text-3); padding: 8px 0; }
+    .ts { color: var(--text-3); }
+    .src { font-weight: 600; }
+    .src-interceptor { color: #d97706; }
+    .src-content { color: #2563eb; }
+    .src-sw { color: #7c3aed; }
+    .src-popup { color: #059669; }
+    .src-unknown { color: var(--text-3); }
+    .lvl-error { color: var(--err); }
+    .data { color: var(--text-3); }
+    @media (prefers-color-scheme: dark) {
+      .src-interceptor { color: #f59e0b; } .src-content { color: #60a5fa; }
+      .src-sw { color: #a78bfa; } .src-popup { color: #34d399; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <h1>Debug log</h1>
+    <button class="btn-ghost" id="refreshBtn" type="button">Refresh</button>
+    <button class="btn-ghost" id="copyBtn" type="button">Copy all</button>
+    <button class="btn-ghost" id="clearBtn" type="button">Clear</button>
+    <span id="count" aria-live="polite"></span>
+  </div>
+  <div class="notice" id="offNotice" hidden>
+    Debug logging is off, so nothing new is being recorded.
+    <button class="btn-ghost" id="enableBtn" type="button">Turn on</button>
+  </div>
+  <div class="card" id="log"><div class="empty">Loading…</div></div>
+  <script src="../shared/common.js"></script>
+  <script src="debug.js"></script>
+</body>
+</html>

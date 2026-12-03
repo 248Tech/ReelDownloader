@@ -1,0 +1,27 @@
+# Build output
+src/bin/
+src/obj/
+dist/
+
+# Runtime data (tools are fetched on first run)
+tools/
+downloads/
+settings.json
+crash.log
+.rd-work/
+
+# Extension packaging — NEVER commit the signing key
+extension.pem
+*.pem
+extension.crx
+*.crx
+
+# Vendored installer
+dotnet-install.ps1
+
+# Editor / OS
+.vs/
+.vscode/
+*.user
+Thumbs.db
+desktop.ini

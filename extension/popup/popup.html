@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ReelDownloader</title>
+  <link rel="stylesheet" href="../shared/theme.css" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <main class="popup">
+
+    <header class="hdr">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        </span>
+        <div class="brand-text">
+          <h1>ReelDownloader</h1>
+          <p>Facebook Reels</p>
+        </div>
+      </div>
+      <button class="icon-btn" id="settingsBtn" type="button" aria-label="Open settings" title="Settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+    </header>
+
+    <section class="hero" id="hero" data-state="looking" role="status" aria-live="polite">
+      <span class="hero-icon" aria-hidden="true"></span>
+      <div class="hero-text">
+        <p class="hero-title" id="heroTitle">Checking this tab…</p>
+        <p class="hero-sub" id="heroSub"></p>
+      </div>
+    </section>
+
+    <button class="btn-primary" id="downloadBtn" type="button" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      <span id="downloadLabel">Download</span>
+    </button>
+
+    <section class="card toggles" aria-label="AI options">
+      <label class="row" for="captionCheck">
+        <span class="row-text">
+          <span class="row-title">AI caption</span>
+          <span class="row-desc">Write a post caption from the video</span>
+        </span>
+        <input type="checkbox" class="switch" id="captionCheck" />
+      </label>
+      <label class="row" for="namingCheck">
+        <span class="row-text">
+          <span class="row-title">AI file name</span>
+          <span class="row-desc">Name the file after what's in it</span>
+        </span>
+        <input type="checkbox" class="switch" id="namingCheck" />
+      </label>
+    </section>
+
+    <p class="hint" id="keyHint" hidden>
+      AI features need an OpenAI API key. <a href="#" id="keyHintLink">Add it in Settings</a>.
+    </p>
+
+    <section class="card caption" id="captionCard" hidden aria-label="Generated caption">
+      <div class="card-head">
+        <span class="card-title">Caption</span>
+        <button class="btn-ghost" id="copyBtn" type="button">Copy</button>
+      </div>
+      <textarea id="captionText" rows="5" readonly aria-label="Generated caption text"></textarea>
+    </section>
+
+    <details class="activity" id="activity">
+      <summary>Activity <span class="count" id="activityCount"></span></summary>
+      <ol class="log" id="logList"></ol>
+    </details>
+
+    <footer class="foot">
+      <span id="version"></span>
+      <button class="link-btn" id="debugBtn" type="button" hidden>Debug log</button>
+    </footer>
+
+  </main>
+  <script src="../shared/common.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
